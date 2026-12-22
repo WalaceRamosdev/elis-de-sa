@@ -100,6 +100,12 @@ const crumbs = path === '/' ? null : {
 		{!hideWhatsapp && <WhatsappButton />}
 		<RecessNotice />
 		<script>
+			// Anos de Hospital das Clínicas: recalcula no navegador, para mudar sozinho na virada do ano.
+			import { inicioHC } from '../data/profissional';
+			const anos = String(new Date().getFullYear() - inicioHC);
+			document.querySelectorAll('[data-anos-hc]').forEach((el) => { el.textContent = anos; });
+		</script>
+		<script>
 			// Parallax de reserva, só para navegadores sem animação ligada à rolagem.
 			// A posição segue a rolagem com suavização (lerp), para não dar trancos.
 			if (!CSS.supports('animation-timeline: scroll()')) {

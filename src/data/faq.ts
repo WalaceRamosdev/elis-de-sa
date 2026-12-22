@@ -1,3 +1,4 @@
+import { anosHC, inicioHC } from './profissional';
 // Perguntas frequentes: aparecem na página inicial e no Schema (FAQPage) para Google e IAs.
 export const faq = [
   {
@@ -22,7 +23,7 @@ export const faq = [
   },
   {
     q: 'Quem é a enfermeira Elis de Sá?',
-    a: 'Elis de Sá é enfermeira obstétrica e assistencial (COREN-SP 599056/EO), com 6 anos de experiência no Hospital das Clínicas de São Paulo e especialização em Enfermagem Obstétrica e Ginecológica pelo Einstein.'
+    a: `Elis de Sá é enfermeira obstétrica e assistencial (COREN-SP 599056/EO), com ${anosHC} anos de experiência no Hospital das Clínicas (desde ${inicioHC}) de São Paulo e especialização em Enfermagem Obstétrica e Ginecológica pelo Einstein.`
   },
   {
     q: 'Como agendar um atendimento?',

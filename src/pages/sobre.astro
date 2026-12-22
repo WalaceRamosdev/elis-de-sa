@@ -1,9 +1,10 @@
 ---
+import { anosHC } from '../data/profissional';
 import Layout from '../layouts/Layout.astro';
 const wa = 'https://wa.me/5511986214894';
 ---
 
-<Layout title="Sobre a enfermeira Elis de Sá" description="Conheça Elis de Sá, enfermeira com 6 anos no Hospital das Clínicas de São Paulo e especialista em Enfermagem Obstétrica pelo Einstein. Atendimento domiciliar em Suzano.">
+<Layout title="Sobre a enfermeira Elis de Sá" description={`Conheça Elis de Sá, enfermeira com ${anosHC} anos no Hospital das Clínicas de São Paulo e especialista em Enfermagem Obstétrica pelo Einstein. Atendimento domiciliar em Suzano.`}>
   <section class="about-hero">
     <div class="container grid">
       <figure class="photo tall">
@@ -13,7 +14,7 @@ const wa = 'https://wa.me/5511986214894';
         <p class="kicker">Sobre · COREN-SP 599056/EO</p>
         <h1>Elis de Sá, enfermeira obstétrica e assistencial.</h1>
         <p class="lead">Entre a técnica e a entrega, existe amor. É com essa frase que eu trabalho.</p>
-        <p>Sou enfermeira assistencial há 6 anos, com trajetória construída no <strong>Hospital das Clínicas de São Paulo</strong>, uma das instituições de saúde mais respeitadas do país. A rotina do hospital me deu segurança técnica para lidar com situações muito diferentes, sempre com atenção a cada detalhe.</p>
+        <p>Sou enfermeira assistencial há <span data-anos-hc>{anosHC}</span> anos, com trajetória construída no <strong>Hospital das Clínicas de São Paulo</strong>, uma das instituições de saúde mais respeitadas do país. A rotina do hospital me deu segurança técnica para lidar com situações muito diferentes, sempre com atenção a cada detalhe.</p>
       </div>
     </div>
   </section>
@@ -25,7 +26,7 @@ const wa = 'https://wa.me/5511986214894';
         <p>Para oferecer o melhor às minhas pacientes, me especializei em <strong>Enfermagem Obstétrica e Ginecológica</strong> pela <strong>Faculdade Israelita de Ciências da Saúde Albert Einstein</strong>.</p>
         <p>Hoje levo esse conhecimento para dentro da sua casa. A gestação e o pós-parto pedem escuta, apoio emocional e uma assistência técnica que respeite cada mulher e cada família.</p>
         <dl class="facts">
-          <div><dt>6+ anos</dt><dd>no Hospital das Clínicas</dd></div>
+          <div><dt><span data-anos-hc>{anosHC}</span> anos</dt><dd>no Hospital das Clínicas</dd></div>
           <div><dt>Einstein</dt><dd>Especialização em obstetrícia</dd></div>
           <div><dt>Em casa</dt><dd>Suzano e cidades vizinhas</dd></div>
         </dl>

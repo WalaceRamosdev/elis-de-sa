@@ -1,4 +1,5 @@
 ---
+import { anosHC } from '../data/profissional';
 import { technicalServices, featuredPrices } from '../data/precos';
 const topPrices = featuredPrices.map((t) => technicalServices.find((s) => s.title === t)!);
 import Layout from '../layouts/Layout.astro';
@@ -52,7 +53,7 @@ const galleryPreview = [
         <dl class="facts">
           <div><dt>COREN-SP</dt><dd>599056/EO</dd></div>
           <div><dt>Einstein</dt><dd>Pós em obstetrícia</dd></div>
-          <div><dt>6+ anos</dt><dd>Hospital das Clínicas</dd></div>
+          <div><dt><span data-anos-hc>{anosHC}</span> anos</dt><dd>Hospital das Clínicas</dd></div>
         </dl>
       </div>
     </div>
@@ -84,13 +85,13 @@ const galleryPreview = [
     <div class="container band-grid">
     <div class="band-inner">
       <span class="script light">O cuidado do hospital, na sua casa</span>
-      <p class="band-quote">Material estéril, técnica de quem trabalhou 6 anos no Hospital das Clínicas e tempo para ouvir cada família.</p>
+      <p class="band-quote">Material estéril, técnica de quem tem <span data-anos-hc>{anosHC}</span> anos de Hospital das Clínicas e tempo para ouvir cada família.</p>
       <a href="/galeria" class="btn band-btn">Ver atendimentos reais</a>
     </div>
     <figure class="band-photo">
       <span class="band-frame" aria-hidden="true"></span>
       <img src="/images/profissional/elis-atendimento-faixa.webp" alt="Elis de Sá, de touca e máscara, fazendo um curativo" loading="lazy" width="1410" height="2052" />
-      <figcaption class="band-badge"><strong>6 anos</strong> no Hospital das Clínicas</figcaption>
+      <figcaption class="band-badge"><strong><span data-anos-hc>{anosHC}</span> anos</strong> no Hospital das Clínicas</figcaption>
     </figure>
     </div>
   </section>

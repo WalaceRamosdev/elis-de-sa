@@ -1,4 +1,5 @@
 ---
+import { anosHC } from '../data/profissional';
 import Layout from '../layouts/Layout.astro';
 import { technicalServices, categories } from '../data/precos';
 import { faq } from '../data/faq';
@@ -37,7 +38,7 @@ const lowest = Math.min(...technicalServices.map((s) => parseInt(s.price.replace
       <ul class="v-trust">
         <li><strong>COREN-SP 599056/EO</strong><span>Enfermeira registrada</span></li>
         <li><strong>Einstein</strong><span>Especialização em obstetrícia</span></li>
-        <li><strong>6+ anos</strong><span>Hospital das Clínicas</span></li>
+        <li><strong><span data-anos-hc>{anosHC}</span> anos</strong><span>Hospital das Clínicas</span></li>
         <li><strong>Seg. a sáb., 8h às 20h</strong><span>Atendimento em domicílio</span></li>
       </ul>
     </div>
