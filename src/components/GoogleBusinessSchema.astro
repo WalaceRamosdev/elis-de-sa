@@ -1,61 +1,99 @@
 ---
-// Google Business Schema (LocalBusiness & MedicalBusiness)
-// This helps Google Meu Negócio (Google My Business) understand your business details
-// and improves local search visibility.
+// Dados estruturados (Schema.org) lidos pelo Google, Google Meu Negócio e buscadores com IA.
+// Serviços e preços vêm de src/data/precos.ts; perguntas de src/data/faq.ts.
+import { technicalServices } from '../data/precos';
+import { faq } from '../data/faq';
 
-const businessSchema = {
-  "@context": "https://schema.org",
-  "@type": ["LocalBusiness", "MedicalBusiness"],
-  "@id": "https://www.enfermeiraelis.com.br/#business",
-  "name": "Elis de Sá - Enfermeira",
-  "image": "https://www.enfermeiraelis.com.br/logo.png",
-  "description": "Enfermeira obstétrica e assistencial com atendimento humanizado em Suzano. Especialista Einstein.",
-  "url": "https://www.enfermeiraelis.com.br",
-  "telephone": "+5511986214894",
-  "email": "elisenicgio@gmail.com",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Estrada Santa Mônica, 1373",
-    "addressLocality": "Suzano",
-    "addressRegion": "SP",
-    "postalCode": "08610-000",
-    "addressCountry": "BR"
+interface Props { showFaq?: boolean }
+const { showFaq = false } = Astro.props;
+
+const SITE = 'https://www.enfermeiraelis.com.br';
+const toNumber = (p: string) => p.replace(/[^\d,]/g, '').replace(',', '.');
+
+const person = {
+  '@type': 'Person',
+  '@id': `${SITE}/#elis`,
+  name: 'Elis de Sá',
+  jobTitle: 'Enfermeira Obstétrica',
+  image: `${SITE}/images/profissional/elis-hero-clean1.webp`,
+  url: `${SITE}/sobre`,
+  identifier: 'COREN-SP 599056/EO',
+  hasCredential: {
+    '@type': 'EducationalOccupationalCredential',
+    credentialCategory: 'Especialização',
+    name: 'Enfermagem Obstétrica e Ginecológica',
+    recognizedBy: { '@type': 'CollegeOrUniversity', name: 'Faculdade Israelita de Ciências da Saúde Albert Einstein' }
   },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": -23.5186, 
-    "longitude": -46.3323
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Faculdade Israelita de Ciências da Saúde Albert Einstein' },
+  worksFor: { '@id': `${SITE}/#business` },
+  knowsAbout: ['Enfermagem obstétrica', 'Taping gestacional', 'Cuidados pós-parto', 'Curativos', 'Enfermagem domiciliar'],
+  sameAs: ['https://instagram.com/enf_elisdesa']
+};
+
+const business = {
+  '@type': ['LocalBusiness', 'MedicalBusiness'],
+  '@id': `${SITE}/#business`,
+  name: 'Elis de Sá - Enfermeira',
+  alternateName: 'Enfermeira Elis de Sá',
+  image: `${SITE}/og-image.jpg`,
+  logo: `${SITE}/images/logo/logo.svg`,
+  description: 'Enfermagem obstétrica e domiciliar em Suzano: ausculta de BCF, taping gestacional e pós-parto, cuidados puerperais, curativos, sondagem, soroterapia e furo de orelha humanizado.',
+  url: SITE,
+  telephone: '+5511986214894',
+  email: 'elisenicgio@gmail.com',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Estrada Santa Mônica, 1373',
+    addressLocality: 'Suzano',
+    addressRegion: 'SP',
+    postalCode: '08610-000',
+    addressCountry: 'BR'
   },
-  "medicalSpecialty": "Obstetrics",
-  "priceRange": "$$",
-  "openingHoursSpecification": [
-    {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-      "opens": "08:00",
-      "closes": "20:00"
-    }
-  ],
-  "sameAs": [
-    "https://instagram.com/enf_elisdesa",
-    "https://wa.me/5511986214894"
-  ],
-  "areaServed": [
-    "Suzano",
-    "Mogi das Cruzes",
-    "Itaquaquecetuba",
-    "Poá",
-    "Ferraz de Vasconcelos",
-    "Itaquera"
-  ],
-  "vatID": "65.565.455/0001-08",
-  "founder": {
-    "@type": "Person",
-    "name": "Elis de Sá",
-    "jobTitle": "Enfermeira Obstétrica",
-    "identifier": "COREN-SP 599056/EO"
+  geo: { '@type': 'GeoCoordinates', latitude: -23.5186, longitude: -46.3323 },
+  medicalSpecialty: 'Obstetric',
+  priceRange: 'R$ 30 - R$ 349',
+  currenciesAccepted: 'BRL',
+  openingHoursSpecification: [{
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+    opens: '08:00',
+    closes: '20:00'
+  }],
+  sameAs: ['https://instagram.com/enf_elisdesa', 'https://wa.me/5511986214894'],
+  areaServed: ['Suzano', 'Mogi das Cruzes', 'Itaquaquecetuba', 'Poá', 'Ferraz de Vasconcelos', 'Itaquera'].map((name) => ({ '@type': 'City', name })),
+  founder: { '@id': `${SITE}/#elis` },
+  employee: { '@id': `${SITE}/#elis` },
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Serviços de enfermagem domiciliar',
+    itemListElement: technicalServices.map((s) => ({
+      '@type': 'Offer',
+      price: toNumber(s.price),
+      priceCurrency: 'BRL',
+      areaServed: 'Suzano e região',
+      itemOffered: { '@type': 'Service', name: s.title, provider: { '@id': `${SITE}/#business` } }
+    }))
   }
 };
+
+const website = {
+  '@type': 'WebSite',
+  '@id': `${SITE}/#website`,
+  url: SITE,
+  name: 'Elis de Sá - Enfermeira',
+  inLanguage: 'pt-BR',
+  publisher: { '@id': `${SITE}/#business` }
+};
+
+const graph: object[] = [business, person, website];
+if (showFaq) {
+  graph.push({
+    '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } }))
+  });
+}
+
+const schema = { '@context': 'https://schema.org', '@graph': graph };
 ---
 
-<script type="application/ld+json" set:html={JSON.stringify(businessSchema)} />
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

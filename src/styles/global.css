@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Dancing+Script:wght@500;600&display=swap');
 
 :root {
   --primary: #d4a373; /* Muted Gold/Brown */
@@ -72,8 +72,8 @@ ul {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 12px 24px;
-  border-radius: 50px;
+  padding: 14px 26px;
+  border-radius: 8px;
   font-weight: 500;
   cursor: pointer;
   transition: var(--transition);
@@ -86,6 +86,8 @@ ul {
   background-color: var(--primary);
   color: var(--white);
 }
+
+.btn:active { transform: scale(0.98); }
 
 .btn-primary:hover {
   background-color: var(--dark-brown);
@@ -114,7 +116,7 @@ ul {
   padding: 5px 14px;
   border: 1px solid var(--primary);
   color: var(--primary);
-  border-radius: 50px;
+  border-radius: 4px;
   font-size: 0.75rem;
   font-weight: 600;
   margin-bottom: 25px;
@@ -158,4 +160,48 @@ main > div:first-of-type > section:first-of-type {
 
 .fade-in {
   animation: fadeIn 0.8s ease forwards;
+}
+
+/* Frase manuscrita acima dos títulos (inspiração: modelos de cuidado/saúde) */
+.script {
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #8a4f1f; /* tom da marca com contraste AA sobre o creme */
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+/* Parallax
+   - Navegadores novos (Chrome, Edge, Android, Safari 26+): animação nativa ligada à rolagem,
+     roda fora do JavaScript, sem tremer.
+   - Outros: o script do Layout move a foto com suavização (--py).
+   data-parallax="hero": foto do topo desce devagar enquanto a página sobe.
+   data-parallax="band": foto de faixa atravessa a tela mais devagar que o texto. */
+[data-parallax] {
+  will-change: transform;
+  transform: translate3d(0, var(--py, 0px), 0) scale(var(--ps, 1.15));
+  backface-visibility: hidden;
+}
+@supports (animation-timeline: scroll()) {
+  [data-parallax] { transform: none; }
+  [data-parallax='hero'] {
+    animation: px-hero linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0 100vh;
+  }
+  [data-parallax='band'] {
+    animation: px-band linear both;
+    animation-timeline: view(block);
+    animation-range: cover;
+  }
+}
+@keyframes px-hero {
+  from { transform: translate3d(0, 0, 0) scale(var(--ps, 1.12)); }
+  to   { transform: translate3d(0, 22vh, 0) scale(var(--ps, 1.12)); }
+}
+@keyframes px-band {
+  from { transform: translate3d(0, -3.5%, 0) scale(var(--ps, 1.08)); }
+  to   { transform: translate3d(0, 3.5%, 0) scale(var(--ps, 1.08)); }
 }

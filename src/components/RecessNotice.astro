@@ -1,0 +1,104 @@
+---
+// Aviso de recesso. Aparece até a data de validade e depois some sozinho.
+// Para um aviso futuro, troque os textos, o "id" e a data "until".
+const notice = {
+  id: 'recesso-2026-12',
+  // Some a partir deste momento (horário de Brasília).
+  until: '2027-01-04T00:00:00-03:00',
+};
+const showBuild = Date.now() < new Date(notice.until).getTime();
+---
+
+{showBuild && (
+  <div id="recess-notice" class="recess" data-id={notice.id} data-until={notice.until} hidden>
+    <div class="recess-backdrop" data-close></div>
+    <div class="recess-card" role="dialog" aria-modal="true" aria-labelledby="recess-title">
+      <button class="recess-x" type="button" aria-label="Fechar aviso" data-close>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <span class="recess-kicker">Aviso de recesso</span>
+      <h2 id="recess-title">Boas festas!</h2>
+      <p class="recess-text">Os atendimentos estão em recesso de fim de ano.</p>
+      <dl class="recess-dates">
+        <div><dt>Pausa a partir de</dt><dd>22 de dezembro</dd></div>
+        <div><dt>Retorno em</dt><dd>4 de janeiro de 2027</dd></div>
+      </dl>
+      <p class="recess-wish">Desejamos a todos os pacientes e amigos um Feliz Natal e um próspero Ano Novo.</p>
+      <p class="recess-small">Pode mandar mensagem no WhatsApp: ela será respondida no retorno, por ordem de chegada.</p>
+      <button class="btn recess-ok" type="button" data-close>Entendi</button>
+    </div>
+  </div>
+)}
+
+<script>
+  const box = document.getElementById('recess-notice');
+  if (box) {
+    const id = box.dataset.id || 'aviso';
+    const expired = Date.now() >= new Date(box.dataset.until || 0).getTime();
+    const seen = localStorage.getItem('notice:' + id);
+    if (expired || seen) {
+      box.remove();
+    } else {
+      const open = () => {
+        box.hidden = false;
+        requestAnimationFrame(() => box.classList.add('show'));
+        (box.querySelector('.recess-ok') as HTMLElement | null)?.focus({ preventScroll: true });
+      };
+      const close = () => {
+        localStorage.setItem('notice:' + id, '1');
+        box.classList.remove('show');
+        setTimeout(() => box.remove(), 350);
+        document.removeEventListener('keydown', onKey);
+      };
+      const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') close(); };
+      box.querySelectorAll('[data-close]').forEach((el) => el.addEventListener('click', close));
+      document.addEventListener('keydown', onKey);
+
+      // Espera a tela de entrada abrir, para não aparecerem os dois juntos.
+      const portal = document.getElementById('welcome-portal');
+      const portalOpen = () => portal && !portal.classList.contains('gone') && getComputedStyle(portal).display !== 'none';
+      if (portalOpen()) {
+        const mo = new MutationObserver(() => { if (!portalOpen()) { mo.disconnect(); setTimeout(open, 500); } });
+        mo.observe(portal!, { attributes: true, attributeFilter: ['class', 'style', 'hidden'] });
+      } else {
+        setTimeout(open, 900);
+      }
+    }
+  }
+</script>
+
+<style>
+  .recess { position: fixed; inset: 0; z-index: 9000; display: grid; place-items: center; padding: 20px; }
+  .recess[hidden] { display: none; }
+  .recess-backdrop { position: absolute; inset: 0; background: rgba(43, 22, 6, 0.55); backdrop-filter: blur(3px); opacity: 0; transition: opacity 0.35s ease; }
+  .recess-card {
+    position: relative; width: min(440px, 100%);
+    background: #fbf6f1; color: var(--dark-brown, #582f0e);
+    border-radius: 14px; padding: 40px 32px 30px; text-align: center;
+    box-shadow: 0 24px 60px rgba(43, 22, 6, 0.35);
+    border-top: 4px solid var(--primary, #d4a373);
+    opacity: 0; transform: translateY(18px) scale(0.98);
+    transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .recess.show .recess-backdrop { opacity: 1; }
+  .recess.show .recess-card { opacity: 1; transform: none; }
+  .recess-x { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: transparent; color: var(--dark-brown, #582f0e); border-radius: 8px; cursor: pointer; }
+  .recess-x:hover { background: rgba(88, 47, 14, 0.08); }
+  .recess-x svg { width: 20px; height: 20px; }
+  .recess-kicker { display: block; text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.75rem; font-weight: 600; color: var(--primary, #d4a373); }
+  .recess-card h2 { font-family: 'Dancing Script', cursive; font-size: 2.6rem; font-weight: 600; line-height: 1.1; margin: 6px 0 8px; color: var(--dark-brown, #582f0e); }
+  .recess-text { color: var(--text-light, #7a6a5d); }
+  .recess-dates { display: grid; grid-template-columns: 1fr 1fr; margin: 22px 0; border-top: 1px solid rgba(88, 47, 14, 0.14); border-bottom: 1px solid rgba(88, 47, 14, 0.14); }
+  .recess-dates div { padding: 16px 8px; }
+  .recess-dates div + div { border-left: 1px solid rgba(88, 47, 14, 0.14); }
+  .recess-dates dt { font-size: 0.8rem; color: var(--text-light, #7a6a5d); }
+  .recess-dates dd { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; margin-top: 4px; }
+  .recess-wish { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.02rem; line-height: 1.5; }
+  .recess-small { font-size: 0.85rem; color: var(--text-light, #7a6a5d); margin-top: 12px; }
+  .recess-ok { margin-top: 22px; width: 100%; background: var(--dark-brown, #582f0e); color: #fff; }
+  .recess-ok:hover { background: #4a260b; }
+  @media (max-width: 420px) {
+    .recess-card { padding: 36px 22px 24px; }
+    .recess-card h2 { font-size: 2.2rem; }
+  }
+</style>

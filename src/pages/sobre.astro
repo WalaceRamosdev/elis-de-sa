@@ -1,200 +1,106 @@
 ---
 import Layout from '../layouts/Layout.astro';
+const wa = 'https://wa.me/5511986214894';
 ---
 
-<Layout title="Sobre Mim" description="Conheça a história e a trajetória de Elis de Sá, enfermeira com 6 anos de experiência no HC-SP e especialista Einstein em Enfermagem Obstétrica.">
-  <section class="about-hero section">
-    <div class="container grid-2">
-      <div class="about-image-wrapper">
-        <div class="blob-bg"></div>
-        <img src="/images/profissional/elis-about-clean.webp" alt="Elis de Sá - Enfermeira" class="profile-img" />
-      </div>
-      <div class="about-content">
-        <span class="badge">Minha Trajetória</span>
-        <h1>Quem é Elis de Sá?</h1>
-        <p class="lead">Dedicada, apaixonada pelo cuidado humanizado, acreditando que entre a técnica e a entrega, existe amor.</p>
-        <p>Sou enfermeira assistencial há 6 anos, com uma trajetória sólida construída no <strong>Hospital das Clínicas de São Paulo</strong>, uma das instituições de saúde mais renomadas do país. Minha experiência hospitalar me trouxe a segurança técnica necessária para lidar com as mais diversas situações, sempre com foco na excelência do atendimento.</p>
+<Layout title="Sobre a Elis" description="Conheça Elis de Sá, enfermeira com 6 anos no Hospital das Clínicas de São Paulo e especialista em Enfermagem Obstétrica pelo Einstein. Atendimento domiciliar em Suzano.">
+  <section class="about-hero">
+    <div class="container grid">
+      <figure class="photo tall">
+        <img src="/images/profissional/elis-about-clean.webp" alt="Elis de Sá, enfermeira obstétrica" loading="eager" width="800" height="1000" />
+      </figure>
+      <div class="text">
+        <p class="kicker">Sobre · COREN-SP 599056/EO</p>
+        <h1>Elis de Sá, enfermeira obstétrica e assistencial.</h1>
+        <p class="lead">Entre a técnica e a entrega, existe amor. É com essa frase que eu trabalho.</p>
+        <p>Sou enfermeira assistencial há 6 anos, com trajetória construída no <strong>Hospital das Clínicas de São Paulo</strong>, uma das instituições de saúde mais respeitadas do país. A rotina do hospital me deu segurança técnica para lidar com situações muito diferentes, sempre com atenção a cada detalhe.</p>
       </div>
     </div>
   </section>
 
-  <section class="specialization section bg-light">
-    <div class="container">
-      <div class="grid-2 reverse">
-        <div class="content">
-          <h2>Especialização e Propósito</h2>
-          <p>Buscando sempre oferecer o melhor para as minhas pacientes, especializei-me em <strong>Enfermagem Obstétrica e Ginecológica</strong> pela prestigiada <strong>Faculdade Israelita de Ciência da Saúde Albert Einstein</strong>.</p>
-          <p>Hoje, meu propósito é levar esse conhecimento e cuidado especializado para dentro da sua casa. Acredito que o momento da gestação e o pós-parto exigem uma escuta ativa, suporte emocional e uma assistência técnica que respeite a individualidade de cada mulher e de cada família.</p>
-          
-          <div class="stats">
-            <div class="stat-item">
-              <strong>6+</strong>
-              <span>Anos no HC-SP</span>
-            </div>
-            <div class="stat-item">
-              <strong>Einstein</strong>
-              <span>Especialização</span>
-            </div>
-            <div class="stat-item">
-              <strong>100%</strong>
-              <span>Humanizado</span>
-            </div>
-          </div>
-        </div>
-        <div class="about-image-wrapper">
-          <div class="blob-bg secondary"></div>
-          <img src="/images/profissional/elis-about-clean-front.webp" alt="Elis de Sá - Enfermeira em atendimento" class="profile-img" />
-        </div>
+  <section class="specialization section">
+    <div class="container grid flip">
+      <div class="text">
+        <h2>Especialização e propósito</h2>
+        <p>Para oferecer o melhor às minhas pacientes, me especializei em <strong>Enfermagem Obstétrica e Ginecológica</strong> pela <strong>Faculdade Israelita de Ciências da Saúde Albert Einstein</strong>.</p>
+        <p>Hoje levo esse conhecimento para dentro da sua casa. A gestação e o pós-parto pedem escuta, apoio emocional e uma assistência técnica que respeite cada mulher e cada família.</p>
+        <dl class="facts">
+          <div><dt>6+ anos</dt><dd>no Hospital das Clínicas</dd></div>
+          <div><dt>Einstein</dt><dd>Especialização em obstetrícia</dd></div>
+          <div><dt>Em casa</dt><dd>Suzano e cidades vizinhas</dd></div>
+        </dl>
       </div>
+      <figure class="photo">
+        <img src="/images/profissional/elis-about-clean-front.webp" alt="Elis de Sá em atendimento" loading="lazy" width="800" height="1000" />
+      </figure>
     </div>
   </section>
 
   <section class="values section">
-    <div class="container text-center">
-      <h2>Abordagem Humanizada</h2>
-      <div class="values-grid">
-        <div class="value-card">
-          <h3>Escuta Ativa</h3>
-          <p>Entendendo seus medos e expectativas para um atendimento personalizado.</p>
-        </div>
-        <div class="value-card">
-          <h3>Segurança Técnica</h3>
-          <p>O rigor do ambiente hospitalar aplicado no conforto do seu lar.</p>
-        </div>
-        <div class="value-card">
-          <h3>Conexão Emocional</h3>
-          <p>Um vínculo de cuidado que vai além do procedimento de enfermagem.</p>
-        </div>
-      </div>
+    <div class="container">
+      <h2>Como eu atendo</h2>
+      <ol class="values-list">
+        <li>
+          <h3>Escuta</h3>
+          <p>Antes de qualquer procedimento, entendo seus medos e o que você espera do atendimento.</p>
+        </li>
+        <li>
+          <h3>Segurança técnica</h3>
+          <p>O mesmo rigor do ambiente hospitalar, aplicado no conforto do seu lar.</p>
+        </li>
+        <li>
+          <h3>Vínculo</h3>
+          <p>Um cuidado que continua depois do procedimento, com retorno às suas dúvidas.</p>
+        </li>
+      </ol>
     </div>
   </section>
-  
-  <section class="cta section">
-    <div class="container text-center">
-      <a href="https://wa.me/5511986214894" class="btn btn-whatsapp">Vamos conversar sobre seu cuidado?</a>
+
+  <section class="cta">
+    <div class="container">
+      <h2>Vamos conversar sobre o seu cuidado?</h2>
+      <p>Mande uma mensagem contando o que você precisa. Eu respondo pelo WhatsApp.</p>
+      <a href={wa} class="btn btn-whatsapp">Falar com a Elis no WhatsApp</a>
     </div>
   </section>
 </Layout>
 
 <style>
-  .grid-2 {
-    display: grid;
-    grid-template-columns: 1fr 1.2fr;
-    gap: 60px;
-    align-items: center;
-  }
-  
-  .grid-2.reverse {
-    grid-template-columns: 1.2fr 1fr;
-  }
-  
-  .about-image-wrapper {
-    position: relative;
-    padding: 20px;
-  }
+  .about-hero { background: #fbf6f1; padding-bottom: 80px; }
+  .grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 72px; align-items: center; }
+  .grid.flip { grid-template-columns: 1.15fr 1fr; }
+  .photo { margin: 0; border-radius: 6px; overflow: hidden; aspect-ratio: 4 / 5; background: #e9ddd2; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+  .kicker { font-size: 0.9rem; color: var(--primary); letter-spacing: 0.03em; margin-bottom: 1rem; }
+  h1 { font-size: clamp(2.2rem, 4vw, 3.3rem); line-height: 1.1; margin-bottom: 1.25rem; }
+  h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); margin-bottom: 1.25rem; }
+  .lead { font-family: 'Playfair Display', serif; font-size: 1.35rem; color: var(--dark-brown); margin-bottom: 1.25rem; }
+  .text p { color: var(--text-light); margin-bottom: 1rem; max-width: 52ch; }
+  .text strong { color: var(--text-dark); }
 
-  .blob-bg {
-    position: absolute;
-    inset: 0;
-    background: var(--rose);
-    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
-    z-index: -1;
-    transform: rotate(-5deg) scale(1.1);
-    opacity: 0.6;
-  }
+  .facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 36px; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(88, 47, 14, 0.15); }
+  .facts dt { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.2rem; color: var(--dark-brown); }
+  .facts dd { font-size: 0.9rem; color: var(--text-light); }
 
-  .blob-bg.secondary {
-    background: var(--nude);
-    border-radius: 70% 30% 30% 70% / 50% 50% 50% 50%;
-    transform: rotate(5deg) scale(1.05);
-  }
+  .values { background: #f6eee7; }
+  .values-list { list-style: none; counter-reset: v; display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; margin-top: 2rem; }
+  .values-list li { counter-increment: v; border-top: 1px solid rgba(88, 47, 14, 0.2); padding-top: 1.25rem; }
+  .values-list li::before { content: '0' counter(v); display: block; font-size: 0.85rem; color: var(--primary); margin-bottom: 0.75rem; }
+  .values-list h3 { font-size: 1.4rem; margin-bottom: 0.5rem; }
+  .values-list p { color: var(--text-light); }
 
-  .profile-img {
-    width: 100%;
-    height: auto;
-    border-radius: 60px 15px 60px 15px;
-    box-shadow: 0 20px 40px rgba(88, 47, 14, 0.15);
-    border: 8px solid white;
-    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  }
+  .cta { background: var(--dark-brown); color: #f6eee7; padding: 90px 0; }
+  .cta h2 { color: #fff; }
+  .cta p { opacity: 0.85; margin-bottom: 2rem; max-width: 52ch; font-size: 1.1rem; }
 
-  .about-image-wrapper:hover .profile-img {
-    transform: translateY(-10px) scale(1.02);
+  @media (max-width: 900px) {
+    .grid, .grid.flip { grid-template-columns: 1fr; gap: 36px; }
+    .grid.flip .photo { order: -1; }
+    .photo { aspect-ratio: 1 / 1; }
+    .values-list { grid-template-columns: 1fr; gap: 28px; }
   }
-
-  .lead {
-    font-size: 1.3rem;
-    font-weight: 600;
-    color: var(--primary);
-    margin-bottom: 20px;
-  }
-  
-  .about-content p {
-    margin-bottom: 20px;
-    color: var(--text-light);
-  }
-  
-  .bg-light {
-    background-color: var(--gray);
-  }
-  
-  .stats {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 30px;
-    margin-top: 40px;
-  }
-  
-  .stat-item {
-    text-align: center;
-  }
-  
-  .stat-item strong {
-    display: block;
-    font-size: 2rem;
-    color: var(--primary);
-    line-height: 1;
-  }
-  
-  .stat-item span {
-    font-size: 0.9rem;
-    color: var(--text-light);
-  }
-  
-  .values-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 30px;
-    margin-top: 50px;
-  }
-  
-  .value-card {
-    padding: 30px;
-    border: 1px solid var(--rose);
-    border-radius: var(--radius);
-    transition: var(--transition);
-  }
-  
-  .value-card:hover {
-    background: var(--rose);
-    transform: translateY(-5px);
-  }
-  
-  .value-card h3 {
-    margin-bottom: 15px;
-    color: var(--dark-brown);
-  }
-
-  @media (max-width: 768px) {
-    .grid-2, .grid-2.reverse {
-      grid-template-columns: 1fr;
-      text-align: center;
-    }
-    
-    .grid-2.reverse .about-image-wrapper { order: -1; }
-    
-    .stats { justify-content: center; }
-    
-    .values-grid { grid-template-columns: 1fr; }
+  @media (max-width: 600px) {
+    .facts { grid-template-columns: 1fr 1fr; gap: 20px; }
+    .cta .btn { width: 100%; }
   }
 </style>

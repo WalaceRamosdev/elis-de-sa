@@ -1,0 +1,233 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { technicalServices, categories } from '../data/precos';
+import { faq } from '../data/faq';
+
+const phone = '5511986214894';
+const waFor = (service?: string) =>
+  `https://wa.me/${phone}?text=${encodeURIComponent(
+    service
+      ? `Olá, Elis! Vi no site o valor de ${service} e gostaria de agendar. Meu bairro é: `
+      : 'Olá, Elis! Vi a tabela de valores no site e gostaria de agendar um atendimento.'
+  )}`;
+
+const groups = categories
+  .map((c) => ({ ...c, items: technicalServices.filter((s) => s.cat === c.id) }))
+  .filter((g) => g.items.length);
+
+const quickFaq = faq.filter((f) => /cidades|agendar|curativo|furo/i.test(f.q));
+const lowest = Math.min(...technicalServices.map((s) => parseInt(s.price.replace(/\D/g, ''), 10)));
+---
+
+<Layout
+  title="Valores de enfermagem domiciliar em Suzano"
+  description={`Tabela completa com os ${technicalServices.length} valores de atendimento da enfermeira Elis de Sá em Suzano e região: BCF, taping, curativos, sondagem, soro, furo de orelha e mais. A partir de R$ ${lowest}.`}
+>
+  <section class="v-hero">
+    <div class="container v-hero-grid">
+      <div>
+        <span class="script">Sem surpresa no preço</span>
+        <h1>Valores dos atendimentos de enfermagem em casa</h1>
+        <p class="lead">Preço por atendimento em Suzano e região, a partir de R$ {lowest}. Escolha o serviço e chame no WhatsApp: a mensagem já vai com o nome do procedimento.</p>
+        <div class="v-actions">
+          <a href={waFor()} class="btn btn-whatsapp" target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
+          <a href="#tabela" class="link-arrow">Ver a tabela</a>
+        </div>
+      </div>
+      <ul class="v-trust">
+        <li><strong>COREN-SP 599056/EO</strong><span>Enfermeira registrada</span></li>
+        <li><strong>Einstein</strong><span>Especialização em obstetrícia</span></li>
+        <li><strong>6+ anos</strong><span>Hospital das Clínicas</span></li>
+        <li><strong>Seg. a sáb., 8h às 20h</strong><span>Atendimento em domicílio</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="v-table" id="tabela">
+    <div class="container">
+      <div class="v-tools">
+        <label class="v-search">
+          <span class="sr-only">Buscar serviço</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input type="search" id="v-filter" placeholder="Buscar: curativo, sonda, BCF..." autocomplete="off" />
+        </label>
+        <div class="v-chips" role="group" aria-label="Filtrar por categoria">
+          <button type="button" data-cat="all" aria-pressed="true">Todos <span>{technicalServices.length}</span></button>
+          {groups.map((g) => <button type="button" data-cat={g.id} aria-pressed="false">{g.title} <span>{g.items.length}</span></button>)}
+        </div>
+      </div>
+
+      {groups.map((g) => (
+        <section class="v-group" id={g.id} data-cat={g.id} aria-labelledby={`h-${g.id}`}>
+          <header class="v-group-head">
+            <h2 id={`h-${g.id}`}>{g.title}</h2>
+            <span class="v-count">{g.items.length} {g.items.length === 1 ? 'serviço' : 'serviços'}</span>
+          </header>
+          <ul>
+            {g.items.map((s) => (
+              <li data-name={s.title.toLowerCase()}>
+                <span class="v-name">{s.title}</span>
+                <strong class="v-price">{s.price}</strong>
+                <a class="v-book" href={waFor(s.title)} target="_blank" rel="noopener" aria-label={`Agendar ${s.title} pelo WhatsApp`}>Agendar</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+      <p class="v-empty" id="v-empty" hidden>Não encontrou o serviço? <a href={waFor()} target="_blank" rel="noopener">Pergunte no WhatsApp</a>, a Elis responde se faz e quanto custa.</p>
+      <p class="v-note">Valores para Suzano e região. Para Mogi, Poá, Itaquá, Ferraz e Itaquera, o deslocamento é combinado antes do atendimento.</p>
+    </div>
+  </section>
+
+  <section class="v-steps">
+    <div class="container">
+      <h2><span class="script">Simples assim</span>Como agendar</h2>
+      <ol>
+        <li><strong>Escolha o serviço</strong><p>Toque em "Agendar" ao lado do valor.</p></li>
+        <li><strong>Mande o bairro</strong><p>A mensagem já abre pronta no WhatsApp; só falta dizer onde você está.</p></li>
+        <li><strong>A Elis vai até você</strong><p>Ela confirma o horário e chega com o material do atendimento.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="v-faq">
+    <div class="container v-faq-grid">
+      <h2><span class="script">Antes de agendar</span>Dúvidas comuns</h2>
+      <div>
+        {quickFaq.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="v-cta">
+    <div class="container">
+      <h2>Ficou com alguma dúvida sobre o valor?</h2>
+      <p>Mande uma mensagem. A Elis responde pessoalmente.</p>
+      <a href={waFor()} class="btn v-cta-btn" target="_blank" rel="noopener">Falar com a Elis no WhatsApp</a>
+    </div>
+  </section>
+
+  <a href={waFor()} class="v-sticky" target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
+</Layout>
+
+<script>
+  const input = document.getElementById('v-filter') as HTMLInputElement | null;
+  const empty = document.getElementById('v-empty');
+  const norm = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  let cat = 'all';
+  const chips = document.querySelectorAll<HTMLButtonElement>('.v-chips button');
+  chips.forEach((b) => b.addEventListener('click', () => {
+    cat = b.dataset.cat || 'all';
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(c === b)));
+    apply();
+    document.getElementById('tabela')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }));
+  input?.addEventListener('input', () => apply());
+  function apply() {
+    const q = norm(input?.value.trim() || '');
+    let any = false;
+    document.querySelectorAll<HTMLElement>('.v-group').forEach((g) => {
+      if (cat !== 'all' && g.dataset.cat !== cat) { g.hidden = true; return; }
+      let shown = 0;
+      g.querySelectorAll<HTMLElement>('li').forEach((li) => {
+        const ok = !q || norm(li.dataset.name || '').includes(q);
+        li.hidden = !ok;
+        if (ok) shown++;
+      });
+      g.hidden = shown === 0;
+      if (shown) any = true;
+    });
+    if (empty) empty.hidden = any;
+  }
+</script>
+
+<style>
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .v-hero { background: #fbf6f1; padding: 150px 0 64px; }
+  .v-hero-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 56px; align-items: end; }
+  .v-hero h1 { font-size: clamp(2.1rem, 4.4vw, 3.4rem); line-height: 1.1; color: var(--dark-brown); margin-bottom: 1rem; }
+  .v-hero .lead { color: var(--text-light); max-width: 46ch; font-size: 1.08rem; }
+  .v-actions { display: flex; gap: 24px; align-items: center; margin-top: 1.75rem; flex-wrap: wrap; }
+  .v-trust { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 28px; border-top: 1px solid rgba(88, 47, 14, 0.15); padding-top: 24px; }
+  .v-trust strong { display: block; color: var(--dark-brown); font-family: 'Playfair Display', serif; font-size: 1.05rem; }
+  .v-trust span { font-size: 0.88rem; color: var(--text-light); }
+
+  .v-table { padding: 56px 0 80px; background: #fff; }
+  .v-tools { position: sticky; top: 84px; z-index: 5; background: #fff; padding: 14px 0; display: flex; gap: 20px; align-items: center; flex-wrap: wrap; border-bottom: 1px solid rgba(88, 47, 14, 0.1); }
+  .v-search { display: flex; align-items: center; gap: 10px; border: 1px solid rgba(88, 47, 14, 0.25); border-radius: 8px; padding: 0 14px; min-height: 48px; flex: 1 1 280px; max-width: 380px; color: var(--text-light); }
+  .v-search svg { width: 18px; height: 18px; flex: none; }
+  .v-search input { border: 0; outline: 0; font: inherit; width: 100%; background: transparent; color: var(--dark-brown); min-height: 46px; }
+  .v-search:focus-within { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(212, 163, 115, 0.25); }
+  .v-chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+  .v-chips button { white-space: nowrap; min-height: 44px; padding: 0 14px; border: 1px solid transparent; border-radius: 6px; background: #f6eee7; color: var(--dark-brown); font: inherit; font-size: 0.9rem; cursor: pointer; transition: background 0.2s, color 0.2s; }
+  .v-chips button span { opacity: 0.6; margin-left: 4px; font-size: 0.8rem; }
+  .v-chips button:hover { background: #ecdccd; }
+  .v-chips button[aria-pressed='true'] { background: var(--dark-brown); color: #fff; }
+  .v-chips button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+  .v-group { margin-top: 36px; padding: 28px 28px 12px; background: #fbf6f1; border-radius: 12px; scroll-margin-top: 170px; }
+  .v-group-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-bottom: 12px; border-bottom: 2px solid var(--primary); }
+  .v-group h2 { font-size: 1.35rem; color: var(--dark-brown); }
+  .v-count { font-size: 0.85rem; color: var(--text-light); white-space: nowrap; }
+  .v-group li:last-child { border-bottom: 0; }
+  .v-group ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; }
+  .v-group li { display: grid; grid-template-columns: 1fr auto auto; gap: 16px; align-items: center; padding: 14px 0; border-bottom: 1px solid rgba(88, 47, 14, 0.1); }
+  .v-name { color: var(--text-color, #3a2a1e); }
+  .v-price { color: var(--dark-brown); font-size: 1.05rem; white-space: nowrap; }
+  .v-book { font-size: 0.85rem; font-weight: 600; padding: 9px 14px; border-radius: 6px; background: #25d366; color: #fff; transition: transform 0.15s, background 0.2s; }
+  .v-book:hover { background: #1fb457; transform: translateY(-1px); }
+  .v-book:active { transform: scale(0.97); }
+  .v-note, .v-empty { margin-top: 32px; color: var(--text-light); font-size: 0.95rem; }
+  .v-empty a { color: var(--dark-brown); text-decoration: underline; }
+
+  .v-steps { background: #f6eee7; padding: 88px 0; }
+  .v-steps h2, .v-faq h2, .v-cta h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); color: var(--dark-brown); }
+  .v-steps ol { list-style: none; counter-reset: s; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 40px; }
+  .v-steps li { counter-increment: s; border-top: 2px solid var(--primary); padding-top: 20px; }
+  .v-steps li::before { content: counter(s, decimal-leading-zero); display: block; font-family: 'Playfair Display', serif; color: var(--primary); font-size: 1.6rem; margin-bottom: 6px; }
+  .v-steps strong { color: var(--dark-brown); font-size: 1.1rem; }
+  .v-steps p { color: var(--text-light); margin-top: 6px; }
+
+  .v-faq { padding: 88px 0; background: #fff; }
+  .v-faq-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 56px; }
+  .v-faq details { border-bottom: 1px solid rgba(88, 47, 14, 0.12); padding: 18px 0; }
+  .v-faq summary { cursor: pointer; font-weight: 600; color: var(--dark-brown); list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  .v-faq summary::after { content: '+'; color: var(--primary); font-size: 1.3rem; line-height: 1; }
+  .v-faq details[open] summary::after { content: '−'; }
+  .v-faq details p { color: var(--text-light); margin-top: 10px; }
+
+  .v-cta { background: linear-gradient(90deg, #4a260b, #582f0e); color: #fff; padding: 88px 0; text-align: center; }
+  .v-cta h2 { color: #fff; }
+  .v-cta p { opacity: 0.85; margin: 10px 0 28px; }
+  .v-cta-btn { background: #fbf6f1; color: var(--dark-brown); }
+  .v-cta-btn:hover { background: #fff; transform: translateY(-2px); }
+
+  .v-sticky { display: none; }
+
+  @media (max-width: 900px) {
+    .v-hero { padding: 120px 0 44px; }
+    .v-hero-grid, .v-faq-grid { grid-template-columns: 1fr; gap: 32px; }
+    .v-group ul { grid-template-columns: 1fr; }
+    .v-group { padding: 22px 18px 6px; margin-top: 24px; }
+    .v-tools { top: 70px; }
+    .v-search { max-width: none; }
+    .v-steps ol { grid-template-columns: 1fr; gap: 28px; }
+    .v-steps, .v-faq, .v-cta { padding: 64px 0; }
+    .v-cta { padding-bottom: 120px; }
+    .v-sticky {
+      display: flex; justify-content: center; align-items: center;
+      position: fixed; left: 16px; right: 88px; bottom: 16px; z-index: 40; min-height: 52px;
+      background: #25d366; color: #fff; font-weight: 600; border-radius: 10px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+    }
+  }
+  @media (max-width: 480px) {
+    .v-group li { gap: 10px; }
+    .v-book { padding: 9px 11px; font-size: 0.8rem; }
+  }
+</style>

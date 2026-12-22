@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import WhatsappButton from '../components/WhatsappButton.astro';
 import WelcomePortal from '../components/WelcomePortal.astro';
+import RecessNotice from '../components/RecessNotice.astro';
 import GoogleAnalytics from '../components/GoogleAnalytics.astro';
 import GoogleSearchConsole from '../components/GoogleSearchConsole.astro';
 import GoogleBusinessSchema from '../components/GoogleBusinessSchema.astro';
@@ -17,18 +18,24 @@ interface Props {
 	hideWhatsapp?: boolean;
   hidePortal?: boolean;
   canonicalURL?: string;
+  showFaq?: boolean;
 }
 
 const { 
   title, 
   description = "Elis de Sá - Enfermeira Obstétrica e Assistencial em Suzano. Atendimento humanizado, cuidados pós-parto, taping e monitoramento materno-infantil.",
   image = "/og-image.jpg",
-  canonicalURL = Astro.url.href,
+  canonicalURL,
   hideHeader = false,
   hideFooter = false,
   hideWhatsapp = false,
-  hidePortal = false
+  hidePortal = false,
+  showFaq = false
 } = Astro.props;
+
+const imageURL = new URL(image, Astro.site).href;
+const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : Astro.url.pathname + '/';
+const canonical = new URL(path, Astro.site).href;
 
 ---
 
@@ -36,7 +43,8 @@ const {
 <html lang="pt-BR">
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#582f0e" />
 		<link rel="icon" type="image/svg+xml" href="/images/logo/logo.svg" />
 		<meta name="generator" content={Astro.generator} />
     
@@ -45,24 +53,32 @@ const {
     
     <title>{title} | Elis de Sá - Enfermeira</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonicalURL} />
+    <link rel="canonical" href={canonicalURL ?? canonical} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="geo.region" content="BR-SP" />
+    <meta name="geo.placename" content="Suzano" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
     
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Elis de Sá - Enfermeira" />
+    <meta property="og:url" content={canonicalURL ?? canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={image} />
+    <meta property="og:image" content={imageURL} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Elis de Sá, enfermeira obstétrica em Suzano" />
     
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content={canonicalURL} />
-    <meta property="twitter:title" content={title} />
-    <meta property="twitter:description" content={description} />
-    <meta property="twitter:image" content={image} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageURL} />
 
     <!-- Schema Markup -->
-    <GoogleBusinessSchema />
+    <GoogleBusinessSchema showFaq={showFaq} />
 	</head>
 	<body>
     {!hidePortal && <WelcomePortal />}
@@ -72,6 +88,32 @@ const {
 		</main>
 		{!hideFooter && <Footer />}
 		{!hideWhatsapp && <WhatsappButton />}
+		<RecessNotice />
+		<script>
+			// Parallax de reserva, só para navegadores sem animação ligada à rolagem.
+			// A posição segue a rolagem com suavização (lerp), para não dar trancos.
+			if (!CSS.supports('animation-timeline: scroll()')) {
+				const items = [...document.querySelectorAll<HTMLElement>('[data-parallax]')].map((el) => ({ el, cur: 0 }));
+				if (items.length) {
+					const target = (el: HTMLElement) => {
+						const vh = window.innerHeight;
+						if (el.dataset.parallax === 'hero') return Math.min(window.scrollY, vh) * 0.22;
+						const box = (el.parentElement || el).getBoundingClientRect();
+						const p = (vh - box.top) / (vh + box.height); // 0 → 1 enquanto atravessa a tela
+						return (Math.max(0, Math.min(1, p)) - 0.5) * 0.18 * box.height;
+					};
+					const loop = () => {
+						for (const it of items) {
+							const t = target(it.el);
+							it.cur += (t - it.cur) * 0.12;
+							it.el.style.setProperty('--py', `${it.cur.toFixed(2)}px`);
+						}
+						requestAnimationFrame(loop);
+					};
+					requestAnimationFrame(loop);
+				}
+			}
+		</script>
 	</body>
 </html>
 
