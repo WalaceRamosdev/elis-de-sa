@@ -35,7 +35,7 @@ const showBuild = Date.now() < new Date(notice.until).getTime();
   if (box) {
     const id = box.dataset.id || 'aviso';
     const expired = Date.now() >= new Date(box.dataset.until || 0).getTime();
-    const seen = localStorage.getItem('notice:' + id);
+    const seen = sessionStorage.getItem('notice:' + id);
     if (expired || seen) {
       box.remove();
     } else {
@@ -45,7 +45,7 @@ const showBuild = Date.now() < new Date(notice.until).getTime();
         (box.querySelector('.recess-ok') as HTMLElement | null)?.focus({ preventScroll: true });
       };
       const close = () => {
-        localStorage.setItem('notice:' + id, '1');
+        sessionStorage.setItem('notice:' + id, '1');
         box.classList.remove('show');
         setTimeout(() => box.remove(), 350);
         document.removeEventListener('keydown', onKey);
@@ -55,14 +55,16 @@ const showBuild = Date.now() < new Date(notice.until).getTime();
       document.addEventListener('keydown', onKey);
 
       // Espera a tela de entrada abrir, para não aparecerem os dois juntos.
+      // Confere a cada 250 ms (mais confiável que observar mudanças de classe).
       const portal = document.getElementById('welcome-portal');
-      const portalOpen = () => portal && !portal.classList.contains('gone') && getComputedStyle(portal).display !== 'none';
-      if (portalOpen()) {
-        const mo = new MutationObserver(() => { if (!portalOpen()) { mo.disconnect(); setTimeout(open, 500); } });
-        mo.observe(portal!, { attributes: true, attributeFilter: ['class', 'style', 'hidden'] });
-      } else {
-        setTimeout(open, 900);
-      }
+      const portalOpen = () => !!portal && portal.isConnected && !portal.classList.contains('gone') && getComputedStyle(portal).display !== 'none';
+      let waited = 0;
+      const tick = () => {
+        if (!portalOpen() || waited > 60000) { setTimeout(open, portal ? 500 : 900); return; }
+        waited += 250;
+        setTimeout(tick, 250);
+      };
+      tick();
     }
   }
 </script>

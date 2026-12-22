@@ -60,6 +60,14 @@ import Layout from '../layouts/Layout.astro';
               <p>Sua alternativa premium ao Linktree. Ideal para a bio do Instagram, centralizando todos os seus contatos de forma elegante.</p>
             </div>
             <div class="feature-item">
+              <h4>Página de Valores (/valores)</h4>
+              <p>Tabela completa com os 21 serviços, separados por categoria, com busca e filtro. Cada serviço tem um botão "Agendar" que abre o WhatsApp com a mensagem pronta e o nome do procedimento. A página inicial mostra só os 5 mais procurados e leva até ela.</p>
+            </div>
+            <div class="feature-item">
+              <h4>Galeria em Álbuns (/galeria)</h4>
+              <p>Fotos reais organizadas em 4 álbuns: Curativos, Feridas, Taping e procedimentos, e Ferramentas de trabalho. Os álbuns de Curativos e Feridas pedem confirmação antes de mostrar imagens sensíveis. Todas as fotos foram tratadas: dados do celular apagados e rostos de pacientes desfocados.</p>
+            </div>
+            <div class="feature-item">
               <h4>Página de Contato</h4>
               <p>Um funil direto. Todas as mensagens são formatadas e enviadas diretamente para o seu WhatsApp pessoal.</p>
             </div>
@@ -72,7 +80,7 @@ import Layout from '../layouts/Layout.astro';
             <div class="feature-card">
               <span class="step-num">01</span>
               <h4>Portal de Boas-Vindas</h4>
-              <p>Uma tela de entrada cinematográfica que aparece apenas no primeiro acesso do usuário, criando uma experiência de marca memorável.</p>
+              <p>Tela de entrada com a logo e cortinas que se abrem ao tocar em "Entrar no site". Aparece uma vez por visita (para ver de novo, abra o site numa aba anônima).</p>
             </div>
             <div class="feature-card">
               <span class="step-num">02</span>
@@ -81,6 +89,11 @@ import Layout from '../layouts/Layout.astro';
             </div>
             <div class="feature-card">
               <span class="step-num">03</span>
+              <h4>Avisos com Validade</h4>
+              <p>Pop-up para comunicados como recesso e feriados. Ele some sozinho na data definida; quem fechar o aviso só o verá de novo numa próxima visita.</p>
+            </div>
+            <div class="feature-card">
+              <span class="step-num">04</span>
               <h4>Botão WhatsApp Flutuante</h4>
               <p>Presente em todas as telas para garantir que nenhuma cliente potencial saia do site sem falar com você.</p>
             </div>
@@ -175,6 +188,59 @@ import Layout from '../layouts/Layout.astro';
             <div class="access-links" style="display: flex; gap: 15px; flex-wrap: wrap; margin-top: 30px;">
               <a href="https://analytics.google.com/" target="_blank" class="btn-outline">Ver Relatórios de Visitas</a>
               <a href="https://search.google.com/search-console" target="_blank" class="btn-outline">Ver Desempenho no Google</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-block">
+          <h2>6. Como Atualizar o Site</h2>
+          <div class="feature-list">
+            <div class="feature-item">
+              <h4>Mudar um preço ou incluir um serviço</h4>
+              <p>Todos os valores ficam num único arquivo: <code>src/data/precos.ts</code>. Ao mudar ali, a página inicial, a página de valores e os dados lidos pelo Google atualizam juntos. O resumo para IAs (<code>public/llms.txt</code>) precisa ser atualizado também.</p>
+            </div>
+            <div class="feature-item">
+              <h4>Incluir fotos na galeria</h4>
+              <p>Envie as fotos ao responsável pelo site como <strong>Documento</strong> no WhatsApp (assim não perdem qualidade). Antes de publicar, cada foto é tratada e precisa de <strong>autorização por escrito</strong> do paciente.</p>
+            </div>
+            <div class="feature-item">
+              <h4>Publicar um aviso (recesso, feriado)</h4>
+              <p>Basta informar o texto e até quando ele deve aparecer. O aviso é ajustado no arquivo <code>src/components/RecessNotice.astro</code> e some sozinho na data marcada.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-block">
+          <h2>7. SEO e Buscas com Inteligência Artificial</h2>
+          <div class="feature-item">
+            <div class="status-badge-active">✅ Otimizações aplicadas em dezembro de 2026</div>
+            <div class="setup-steps">
+              <div class="setup-box highlight-box">
+                <h5>🔍 Google</h5>
+                <ul>
+                  <li><strong>Sitemap automático</strong> com todas as páginas públicas (<code>/sitemap-index.xml</code>).</li>
+                  <li><strong>Títulos e descrições</strong> com "enfermeira obstétrica em Suzano" e as cidades atendidas.</li>
+                  <li><strong>Dados estruturados</strong>: negócio local com os 21 serviços e preços, perfil profissional (COREN e Einstein), perguntas frequentes e trilha de navegação.</li>
+                  <li><strong>Imagem de compartilhamento</strong>: links no WhatsApp e no Instagram mostram foto, nome e COREN.</li>
+                </ul>
+              </div>
+              <div class="setup-box highlight-box">
+                <h5>🤖 ChatGPT, Gemini, Perplexity e Claude</h5>
+                <ul>
+                  <li><strong>Acesso liberado</strong> aos robôs dessas ferramentas no <code>robots.txt</code>.</li>
+                  <li><strong>Arquivo <code>llms.txt</code></strong>: resumo do negócio escrito para as IAs (serviços, preços, cidades, contato).</li>
+                  <li><strong>Perguntas frequentes visíveis</strong> na página inicial, com respostas diretas, no formato que as IAs costumam citar.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="seo-impact-card">
+              <h4>✨ O que depende de você</h4>
+              <ul>
+                <li><strong>Avaliações no Google Meu Negócio</strong>: peça às pacientes que citem o serviço (ex.: "fez o taping pós-parto em casa"). É a fonte que o Google e as IAs mais usam para indicar profissionais locais.</li>
+                <li><strong>Mesmo nome, telefone e endereço</strong> no Google, Instagram e site.</li>
+                <li><strong>Link do site na bio do Instagram</strong> e fotos novas no Google Meu Negócio todo mês.</li>
+              </ul>
+              <p>Os resultados de SEO aparecem aos poucos: costumam levar de 4 a 12 semanas para o Google reorganizar as posições.</p>
             </div>
           </div>
         </div>

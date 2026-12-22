@@ -125,7 +125,7 @@ const galleryPreview = [
       </div>
       <div class="strip">
         {galleryPreview.map((g) => (
-          <a href="/galeria" class="strip-item"><img src={g.src} alt={g.alt} loading="lazy" /></a>
+          <a href="/galeria" class="strip-item"><img src={g.src} alt={g.alt} loading="lazy" decoding="async" width="600" height="600" /></a>
         ))}
       </div>
     </div>
